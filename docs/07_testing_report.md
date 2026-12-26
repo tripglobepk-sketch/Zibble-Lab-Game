@@ -5,7 +5,7 @@
 Workflow `.github/workflows/build.yml` runs on every push to `main`:
 
 1. **Luau syntax check of every source file** with `luau-analyze` 0.751 (Roblox-independent parser). Result: **all files in `src/` and `tests/` parse with no `SyntaxError`**.
-2. **Economy unit tests** (`tests/economy_tests.luau`, bundled by `tools/make_test_bundle.py` and executed with the standalone `luau` 0.751 CLI). Result: **passing**. Coverage:
+2. **Economy unit tests** (`tests/economy_tests.luau`, bundled by `tools/make_test_bundle.py` and executed with the standalone `luau` 0.751 CLI). Result: **276 assertions passed, 0 failed** (CI run 2026-12-26). Coverage:
    - Config integrity: 13 species, valid rarity/pod/snack references, pod weights sum to 100, 7 daily rewards, 25 achievements defined, 5 passes with ID slots, 8 products with ID slots, 6 tutorial steps, 4 events, index total 37.
    - Util: number/time formatting, clamp, deterministic weighted pick.
    - Economy: tier multipliers (1×, 1.5×, 2.25×, 3.375×), Tier-Up costs (15k → 150k → 1.5M → 15M → ×10), upgrade cost curves and max levels (free vs VIP pedestals), pod/snack pricing with Snack Club and discount floor, sell/insurance formulas, deterministic pod rolls, evolution chains including Cosmo III → Zibble Prime, income calculation (stage ×3/×9, gold ×2, Prime 250k/s, multipliers), total income, tank capacity, lock duration/cooldown, newbie shield, carry slowdown, sentry intervals, daily streak logic including day-7 Rainbow Snack + boost and missed-day reset, offline earnings (20 %, 4 h cap), achievement granting/idempotence/income bonuses, index milestones, profile sanitising of corrupt data, Zibble creation.
