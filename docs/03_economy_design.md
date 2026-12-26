@@ -121,9 +121,9 @@ The streak shows a calendar strip in the Daily panel; the 7-day loop then repeat
 
 ## 8. Lab Index (permanent collection)
 
-- 13 species × 3 stages (+ Prime) = 40 entries. Discoveries are permanent even if a Zibble is snatched or cleared. Unknown entries show "???" silhouettes and, for legendaries, a colour hint.
+- 12 species × 3 stages + Zibble Prime = **37 entries**. Discoveries are permanent even if a Zibble is snatched or cleared. Unknown entries show "???" silhouettes, and each species card carries a hint.
 - First discovery of a species pays a coin bonus (50 % of its pod cost: 75 to 1.5M).
-- Index milestones at 10/20/30/40 entries: +3 % permanent income each (shown in HUD as "Index bonus").
+- Index milestones at 9/18/28/37 entries: +3 % permanent income each (max +12 %; shown in HUD as "Index bonus").
 - The first server-wide discovery of **Zibble Prime** triggers a global announcement.
 
 ## 9. Achievements (in-game, permanent, coin rewards)
@@ -135,7 +135,7 @@ The streak shows a calendar strip in the Daily panel; the 7-day loop then repeat
 | Event | What happens | Why it matters |
 |---|---|---|
 | Snack Storm | 8–12 snacks (tier-appropriate mix) rain around the plaza; first to walk over one keeps it | movement + sharing + rare snack chase |
-| Golden Zibble | A wild golden Stage-II Zibble appears on the plaza pedestal. Channel 3 s to claim it, then carry it home (slow) — anyone can swat you | the clip moment; also a comeback mechanic for players without a Cube/Spicy |
+| Golden Zibble | A wild golden Stage-II Zibble appears on the plaza pedestal (it earns ×2 coins once claimed). Channel 3 s to claim it, then carry it home (slow) — anyone can swat you | the clip moment; also a comeback mechanic for players without a Spicy/Nebula snack |
 | Mutation Beam | A beam hits one random occupied pedestal on the server and free-evolves that Zibble one stage | surprise reward, social announcement |
 | Rush Hour | All coin income ×2 for 120 s | everyone rushes to collect/upgrade; natural session peak |
 
