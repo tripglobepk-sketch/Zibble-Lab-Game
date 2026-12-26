@@ -1,0 +1,27 @@
+{
+  "name": "ZibbleLab",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "ZibbleShared": {
+        "$path": "src/ReplicatedStorage/ZibbleShared"
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "ZibbleServer": {
+        "$path": "src/ServerScriptService/ZibbleServer"
+      }
+    },
+    "StarterPlayer": {
+      "$className": "StarterPlayer",
+      "StarterPlayerScripts": {
+        "$className": "StarterPlayerScripts",
+        "ZibbleClient": {
+          "$path": "src/StarterPlayer/StarterPlayerScripts/ZibbleClient"
+        }
+      }
+    }
+  }
+}

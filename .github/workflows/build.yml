@@ -1,0 +1,86 @@
+name: Build and test Zibble Lab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Rojo and Luau CLIs
+        run: |
+          set -euo pipefail
+          mkdir -p tools/bin
+          curl -fsSL -o /tmp/rojo.zip https://github.com/rojo-rbx/rojo/releases/download/v7.8.1/rojo-7.8.1-linux-x86_64.zip
+          unzip -q -o /tmp/rojo.zip -d /tmp/rojo
+          sudo install /tmp/rojo/rojo /usr/local/bin/rojo
+          rojo --version
+          curl -fsSL -o /tmp/luau.zip https://github.com/luau-lang/luau/releases/download/0.751/luau-ubuntu.zip
+          unzip -q -o /tmp/luau.zip -d tools/bin
+          chmod +x tools/bin/* || true
+          ls -la tools/bin
+
+      - name: Syntax check every Luau file
+        run: |
+          set -euo pipefail
+          analyzer=""
+          if [ -x tools/bin/luau-analyze ]; then analyzer="tools/bin/luau-analyze"; fi
+          if [ -z "$analyzer" ]; then echo "luau-analyze not found in release zip"; exit 1; fi
+          status=0
+          while IFS= read -r f; do
+            out=$("$analyzer" "$f" 2>&1 || true)
+            if echo "$out" | grep -q "SyntaxError"; then
+              echo "=== SYNTAX ERROR in $f ==="
+              echo "$out" | grep -A3 "SyntaxError" | head -40
+              status=1
+            fi
+          done < <(find src tests -name '*.luau' | sort)
+          if [ "$status" -eq 0 ]; then echo "All Luau files parsed without syntax errors."; fi
+          exit $status
+
+      - name: Run economy unit tests
+        run: |
+          set -euo pipefail
+          python3 tools/make_test_bundle.py > /tmp/bundle.luau
+          tools/bin/luau /tmp/bundle.luau
+
+      - name: Build place file with Rojo
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          rojo build default.project.json -o dist/ZibbleLab.rbxlx
+          ls -la dist
+
+      - name: Upload place file artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZibbleLab-place
+          path: dist/ZibbleLab.rbxlx
+
+      - name: Commit built place file back to the repository
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/ZibbleLab.rbxlx
+          if git diff --cached --quiet; then
+            echo "dist/ZibbleLab.rbxlx is up to date"
+          else
+            git commit -m "Build: update ZibbleLab.rbxlx [skip ci]"
+            git push
+          fi
